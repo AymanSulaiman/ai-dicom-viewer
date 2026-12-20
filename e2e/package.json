@@ -1,0 +1,13 @@
+{
+  "name": "viewer-e2e",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "description": "End-to-end tests: the real Rust/WASM UI in WebKit (the engine behind the macOS webview), with the Tauri core mocked",
+  "scripts": {
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

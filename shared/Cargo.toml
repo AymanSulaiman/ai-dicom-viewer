@@ -1,0 +1,9 @@
+[package]
+name = "viewer-shared"
+version = "0.1.0"
+edition = "2021"
+description = "Types that cross the IPC boundary between the DICOM Viewer core and its WebAssembly UI"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }

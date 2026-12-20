@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>DICOM Viewer</title>
+  <!-- The webview console is invisible in the app: forward errors to the core's stderr. -->
+  <script>
+    const L = (m) => window.__TAURI__ && window.__TAURI__.core.invoke('ui_log', { msg: String(m) });
+    addEventListener('error', (e) => L('error: ' + e.message + ' @ ' + e.filename + ':' + e.lineno + ' ' + (e.error && e.error.stack)));
+    addEventListener('unhandledrejection', (e) => L('rejection: ' + (e.reason && (e.reason.stack || e.reason))));
+    const ce = console.error; console.error = (...a) => { L('console.error: ' + a.join(' ')); ce(...a); };
+  </script>
+  <link data-trunk rel="css" href="style.css" />
+  <link data-trunk rel="copy-file" href="logo.svg" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link data-trunk rel="rust" data-wasm-opt="s" />
+</head>
+<body></body>
+</html>

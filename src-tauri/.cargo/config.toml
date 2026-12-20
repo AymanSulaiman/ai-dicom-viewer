@@ -1,0 +1,4 @@
+[env]
+# compile mistral.rs Metal kernels at runtime (macOS's Metal framework) so builds don't need full Xcode
+# selected. Costs ~1-2 s at model load. With Xcode selected (`xcode-select -s /Applications/Xcode.app`), set to "1".
+MISTRALRS_METAL_PRECOMPILE = "0"
